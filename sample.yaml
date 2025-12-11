@@ -1,0 +1,13 @@
+sample:
+  description: Multiple UART logging backends with runtime switching
+  name: multiple uart backends
+common:
+  min_ram: 16
+  min_flash: 64
+  tags: logging
+  harness: console
+tests:
+  sample.logging.multiple_uart_backends:
+    tags: logging
+    platform_allow:
+      - nrf54l15dk/nrf54l15/cpuapp

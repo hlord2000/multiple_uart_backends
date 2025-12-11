@@ -1,0 +1,31 @@
+/*
+ * Copyright (c) 2024 Nordic Semiconductor ASA
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Multiple UART log backend overlay for nRF54L15-DK
+ * Keep zephyr,console for UART_CONSOLE dependency
+ */
+
+/ {
+	chosen {
+		/* Keep console for UART_CONSOLE Kconfig dependency */
+		zephyr,console = &uart20;
+		/* Add log-uart for multiple log backends */
+		zephyr,log-uart = &log_uarts;
+	};
+
+	log_uarts: log_uarts {
+		compatible = "zephyr,log-uart";
+		uarts = <&uart20 &uart30>;
+	};
+};
+
+/* uart20 is already enabled by the board */
+&uart20 {
+	status = "okay";
+};
+
+/* Enable uart30 for second log backend */
+&uart30 {
+	status = "okay";
+};
